@@ -1,0 +1,102 @@
+.hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  z-index: 2;
+  border-radius: 50%;
+}
+
+.core {
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8dc 0%, #e8c84a 55%, #c9a227 100%);
+  box-shadow:
+    0 0 12px rgba(232, 200, 74, 0.9),
+    0 0 24px rgba(201, 162, 39, 0.5);
+  animation: breathe 2.4s ease-in-out infinite;
+}
+
+.ring {
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  border: 2px solid rgba(232, 200, 74, 0.6);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+.ringOuter {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(232, 200, 74, 0.25);
+  animation: pulse 2.4s ease-in-out infinite 0.3s;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.85;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 0.35;
+  }
+}
+
+.hotspot:active:not(:disabled) .core {
+  transform: scale(0.95);
+}
+
+.hotspot:disabled {
+  pointer-events: none;
+}
+
+.hotspot.expanded {
+  width: 64px;
+  height: 64px;
+  z-index: 5;
+}
+
+.hotspot.expanded .core {
+  animation: none;
+  transform: scale(1.25);
+  box-shadow:
+    0 0 20px rgba(255, 248, 200, 1),
+    0 0 40px rgba(232, 200, 74, 0.8);
+}
+
+.goldAura {
+  position: absolute;
+  inset: -16px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 232, 150, 0.9);
+  box-shadow: 0 0 24px rgba(232, 200, 74, 0.7);
+  animation: auraExpand 0.6s ease-out forwards;
+}
+
+@keyframes auraExpand {
+  from {
+    transform: scale(0.6);
+    opacity: 0.3;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

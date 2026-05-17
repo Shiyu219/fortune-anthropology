@@ -1,0 +1,109 @@
+.chart {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 16px;
+  background: rgba(250, 246, 236, 0.6);
+  border: 1px solid rgba(201, 162, 39, 0.3);
+  border-radius: 4px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.label {
+  flex-shrink: 0;
+  width: 2.2em;
+  font-size: 0.75rem;
+  color: #8b7355;
+  text-align: right;
+}
+
+.lineWrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 10px;
+}
+
+.yang {
+  display: block;
+  width: 100%;
+  max-width: 140px;
+  height: 8px;
+  background: linear-gradient(90deg, #8b6914, #c9a227, #8b6914);
+  border-radius: 2px;
+}
+
+.yinSegment {
+  display: block;
+  width: 42%;
+  max-width: 58px;
+  height: 8px;
+  background: linear-gradient(90deg, #8b6914, #c9a227, #8b6914);
+  border-radius: 2px;
+}
+
+.yinGap {
+  flex: 1;
+  max-width: 24px;
+}
+
+.sceneBlock {
+  margin: 18px 0 20px;
+}
+
+.sceneImageWrap {
+  position: relative;
+  width: 100%;
+  height: 140px;
+  overflow: hidden;
+  border: 1px solid rgba(245, 200, 76, 0.78);
+  border-radius: 16px;
+  box-shadow: 0 0 18px rgba(245, 200, 76, 0.2);
+}
+
+.sceneImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sceneImageShade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.48)),
+    radial-gradient(circle at center, rgba(245, 200, 76, 0.1), transparent 60%);
+}
+
+.sceneImageLabel {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  font-size: 14px;
+  letter-spacing: 0.18em;
+  color: #ffe9a6;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+}
+
+.explanationBox {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border: 1px solid rgba(245, 200, 76, 0.42);
+  border-radius: 14px;
+  background: rgba(25, 15, 6, 0.48);
+}
+
+.explanationText {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.72;
+  color: rgba(255, 247, 217, 0.9);
+  text-align: left;
+}

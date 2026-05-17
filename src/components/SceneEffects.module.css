@@ -1,0 +1,194 @@
+.effects {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 120px;
+  height: 120px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* coin-drop */
+.coin-drop .coin {
+  position: absolute;
+  left: 50%;
+  top: -80px;
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff8dc, #e8c84a 50%, #b8922a);
+  box-shadow: 0 2px 8px rgba(201, 162, 39, 0.6);
+  animation: coinFall 1.2s ease-in forwards;
+}
+
+.coin-drop .ripple {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  border: 2px solid rgba(232, 200, 74, 0.8);
+  opacity: 0;
+  animation: rippleOut 1s ease-out 1s forwards;
+}
+
+@keyframes coinFall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  85% {
+    transform: translateY(90px) rotate(360deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(95px) rotate(380deg);
+    opacity: 0.9;
+  }
+}
+
+@keyframes rippleOut {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(8);
+    opacity: 0;
+  }
+}
+
+/* gold-glow / paw-glow */
+.glowBurst {
+  position: absolute;
+  inset: -20px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 248, 200, 0.95) 0%,
+    rgba(232, 200, 74, 0.6) 35%,
+    transparent 70%
+  );
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+.pawPrint {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border-radius: 50% 50% 40% 40%;
+  background: rgba(255, 220, 100, 0.5);
+  animation: glowPulse 1.5s ease-in-out infinite 0.2s;
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+/* incense-smoke */
+.incense-smoke .smoke {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 12px;
+  height: 40px;
+  margin-left: -6px;
+  background: linear-gradient(to top, rgba(200, 200, 200, 0.5), transparent);
+  border-radius: 50%;
+  filter: blur(4px);
+  animation: smokeRise 2.5s ease-out infinite;
+}
+
+.incense-smoke .smoke:nth-child(2) {
+  left: 45%;
+  animation-delay: 0.4s;
+  width: 10px;
+}
+
+.incense-smoke .smoke:nth-child(3) {
+  left: 55%;
+  animation-delay: 0.8s;
+  width: 14px;
+}
+
+@keyframes smokeRise {
+  0% {
+    transform: translateY(0) scaleX(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-90px) scaleX(1.8);
+    opacity: 0;
+  }
+}
+
+/* lion-glow */
+.lionPulse {
+  position: absolute;
+  inset: -25px;
+  border-radius: 50%;
+  border: 3px solid rgba(232, 200, 74, 0.8);
+  box-shadow:
+    0 0 20px rgba(232, 200, 74, 0.7),
+    inset 0 0 20px rgba(255, 248, 200, 0.4);
+  animation: lionFlash 0.8s ease-in-out infinite;
+}
+
+@keyframes lionFlash {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+/* lamp-flame */
+.flame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 16px;
+  height: 28px;
+  margin: -28px 0 0 -8px;
+  background: linear-gradient(to top, #ff6b00, #ffd54a, transparent);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  animation: flameFlicker 0.4s ease-in-out infinite alternate;
+}
+
+.flameOuter {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 40px;
+  height: 40px;
+  margin: -30px 0 0 -20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 200, 80, 0.5), transparent 70%);
+  animation: glowPulse 1s ease-in-out infinite;
+}
+
+@keyframes flameFlicker {
+  0% {
+    transform: scaleY(1) scaleX(1);
+  }
+  100% {
+    transform: scaleY(1.15) scaleX(0.9);
+  }
+}
