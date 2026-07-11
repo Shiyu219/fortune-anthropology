@@ -1,81 +1,112 @@
-# 招财祈福 · 互动体验
+# Fortune Anthropology
 
-Vite + React 前端，AI 文案与签文通过 `/api/chat` 代理（本地 Express 或 Cloudflare Pages Functions）。
+An AI-powered interactive web experience exploring global wealth rituals, folk beliefs, and digital divination through immersive scenes, fortune interactions, and downloadable fortune cards.
 
-## 本地开发
+> This project presents cultural and creative experiences. It does not provide financial, investment, or professional advice.
+
+## Features
+
+- Immersive cultural scenes and interactive rituals
+- AI-generated scene copy and fortune responses
+- Downloadable fortune cards
+- A React frontend with local Express and Cloudflare Pages API options
+- Server-side API-key handling so credentials are not exposed to the browser
+
+## Technology
+
+- React 18, TypeScript, and Vite
+- Express for the local API proxy
+- Cloudflare Pages Functions for deployment
+- OpenAI-compatible chat-completions API
+
+## Local development
+
+Requirements: Node.js 20 or later and npm.
 
 ```bash
-npm install
-cp .env.example .env   # 填写 OPENAI_API_KEY（仅本地 Express 使用）
-npm start              # Express :3001 + Vite :5173，/api 由 Vite 代理到本地服务
+git clone https://github.com/Shiyu219/fortune-anthropology.git
+cd fortune-anthropology
+npm ci
+cp .env.example .env
 ```
 
-仅前端：
+Add your local API configuration to `.env`, then run the frontend and API proxy:
+
+```bash
+npm start
+```
+
+The Express API runs on port 3001 and Vite runs on port 5173. Vite proxies `/api` requests to the local server.
+
+Frontend only:
 
 ```bash
 npm run dev
 ```
 
-仅本地 API 代理（需已配置 `server/config.js` 或环境变量）：
+Local API proxy only:
 
 ```bash
 npm run server
 ```
 
-健康检查：
+Health check: `http://127.0.0.1:3001/api/health`.
 
-- 本地：`http://127.0.0.1:3001/api/health`
-- Cloudflare：`https://<你的域名>/api/health`
-
-## 构建
+## Test and build
 
 ```bash
+npm test
 npm run build
 ```
 
-产物在 `dist/`，静态资源（场景图）来自 `public/images/`。
+The production build is written to `dist/`. Scene assets are served from `public/images/`.
 
-## 部署到 Cloudflare Pages
+## Cloudflare Pages deployment
 
-### 构建配置
-
-| 项 | 值 |
-|----|-----|
+| Setting | Value |
+| --- | --- |
 | Build command | `npm run build` |
 | Build output directory | `dist` |
-| Node.js version | 18 或 20 |
+| Node.js version | 20 |
 
-### 环境变量（Dashboard → Settings → Environment variables）
+Configure these variables for both Production and Preview in **Settings → Environment variables**:
 
-在 **Production** 与 **Preview** 中配置（不要写入前端、不要提交到 Git）：
-
-```
-OPENAI_API_KEY=你的真实key
-OPENAI_BASE_URL=https://api.openai-next.com
+```text
+OPENAI_API_KEY=your-real-key
+OPENAI_BASE_URL=https://your-openai-compatible-endpoint.example
 ```
 
-线上请求路径：
+Requests follow this path:
 
+```text
+Browser → POST /api/chat → functions/api/chat.ts → API provider
 ```
-浏览器 → POST /api/chat → functions/api/chat.ts → OPENAI_BASE_URL/v1/chat/completions
-```
 
-`functions/api/health.ts` 提供健康检查：`{ "ok": true, "runtime": "cloudflare-pages-functions" }`。
+The deployed health endpoint is `https://<your-domain>/api/health`.
 
-### 安全说明
+## API stages
 
-- **不要** 使用 `VITE_OPENAI_API_KEY` 或在前端暴露 Key。
-- `.env` 已在 `.gitignore` 中，勿提交到 GitHub。
-- `server/config.js` 仅用于本地 Express，已忽略版本控制。
+`POST /api/chat` accepts a JSON body containing `stage`:
 
-## API 阶段（stage）
+| Stage | Purpose |
+| --- | --- |
+| `scene-copy` | Generates short copy for an interactive scene |
+| `revelation` | Generates a fortune response |
+| `wish-response`, `follow-up`, `share-card` | Reserved aliases using the revelation flow |
 
-`POST /api/chat` JSON body 中的 `stage`：
+Response types are documented in `src/api/chat.ts`.
 
-| stage | 说明 |
-|-------|------|
-| `scene-copy` | 场景互动文案 |
-| `revelation` | 财神签文（默认） |
-| `wish-response` / `follow-up` / `share-card` | 与 revelation 相同签文逻辑（预留兼容） |
+## Security
 
-响应格式与 `src/api/chat.ts` 一致。
+- Never use `VITE_OPENAI_API_KEY` or expose an API key in frontend code.
+- `.env` is ignored by Git and must not be committed.
+- `server/config.js` is for local development and is ignored by Git.
+- Report suspected vulnerabilities privately to the maintainer instead of opening a public issue.
+
+## Contributing
+
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull request.
+
+## License
+
+Licensed under the [MIT License](LICENSE).
